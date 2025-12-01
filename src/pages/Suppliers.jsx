@@ -347,9 +347,9 @@ export default function Suppliers({ suppliers, onAdd, onUpdate, onDelete, onAddP
 
                   <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                     <div className={isRTL ? 'text-left' : 'text-right'}>
-                      <p className="text-2xl font-bold text-stone-800">₪{supplier.quotedPrice.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-stone-800">${supplier.quotedPrice.toLocaleString()}</p>
                       <p className="text-sm text-stone-500">
-                        {t('paid')}: <span className="text-sage-600 font-medium">₪{totalPaid.toLocaleString()}</span>
+                        {t('paid')}: <span className="text-sage-600 font-medium">${totalPaid.toLocaleString()}</span>
                       </p>
                     </div>
                     {isExpanded ? (
@@ -376,15 +376,15 @@ export default function Suppliers({ suppliers, onAdd, onUpdate, onDelete, onAddP
                     <div className="grid grid-cols-3 gap-4">
                       <div className="text-center p-3 bg-white rounded-lg">
                         <p className="text-sm text-stone-500">{t('totalQuoted')}</p>
-                        <p className="text-xl font-bold text-stone-800">₪{supplier.quotedPrice.toLocaleString()}</p>
+                        <p className="text-xl font-bold text-stone-800">${supplier.quotedPrice.toLocaleString()}</p>
                       </div>
                       <div className="text-center p-3 bg-white rounded-lg">
                         <p className="text-sm text-stone-500">{t('totalPaid')}</p>
-                        <p className="text-xl font-bold text-sage-600">₪{totalPaid.toLocaleString()}</p>
+                        <p className="text-xl font-bold text-sage-600">${totalPaid.toLocaleString()}</p>
                       </div>
                       <div className="text-center p-3 bg-white rounded-lg">
                         <p className="text-sm text-stone-500">{t('remainingBalance')}</p>
-                        <p className="text-xl font-bold text-blush-600">₪{remaining.toLocaleString()}</p>
+                        <p className="text-xl font-bold text-blush-600">${remaining.toLocaleString()}</p>
                       </div>
                     </div>
                     
@@ -427,7 +427,7 @@ export default function Suppliers({ suppliers, onAdd, onUpdate, onDelete, onAddP
                                 <CreditCard className="w-5 h-5 text-sage-600" />
                               </div>
                               <div className={isRTL ? 'text-right' : ''}>
-                                <p className="font-medium text-stone-700">₪{payment.amount.toLocaleString()}</p>
+                                <p className="font-medium text-stone-700">${payment.amount.toLocaleString()}</p>
                                 <p className="text-sm text-stone-400">{payment.description}</p>
                               </div>
                             </div>
@@ -663,7 +663,7 @@ export default function Suppliers({ suppliers, onAdd, onUpdate, onDelete, onAddP
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-stone-700 mb-1">{t('quotedPrice')} (₪)</label>
+                <label className="block text-sm font-medium text-stone-700 mb-1">{t('quotedPrice')} ($)</label>
                 <input
                   type="number"
                   value={newSupplier.quotedPrice}
@@ -719,7 +719,7 @@ export default function Suppliers({ suppliers, onAdd, onUpdate, onDelete, onAddP
             
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-stone-700 mb-1">{t('amount')} (₪) *</label>
+                <label className="block text-sm font-medium text-stone-700 mb-1">{t('amount')} ($) *</label>
                 <input
                   type="number"
                   value={newPayment.amount}

@@ -117,15 +117,15 @@ export default function Analysis({ guests, budget, suppliers, wedding }) {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
           <div className="text-center p-4 bg-sage-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">Total Gifts</p>
-            <p className="text-3xl font-display font-bold text-sage-700">₪{totalGifts.toLocaleString()}</p>
+            <p className="text-3xl font-display font-bold text-sage-700">${totalGifts.toLocaleString()}</p>
           </div>
           <div className="text-center p-4 bg-stone-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">Average Gift</p>
-            <p className="text-3xl font-display font-bold text-stone-700">₪{Math.round(averageGift).toLocaleString()}</p>
+            <p className="text-3xl font-display font-bold text-stone-700">${Math.round(averageGift).toLocaleString()}</p>
           </div>
           <div className="text-center p-4 bg-champagne-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">Highest Gift</p>
-            <p className="text-3xl font-display font-bold text-champagne-700">₪{highestGift.toLocaleString()}</p>
+            <p className="text-3xl font-display font-bold text-champagne-700">${highestGift.toLocaleString()}</p>
           </div>
           <div className="text-center p-4 bg-blush-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">Gift Givers</p>
@@ -149,7 +149,7 @@ export default function Analysis({ guests, budget, suppliers, wedding }) {
                   />
                 </div>
                 <div className="w-24 text-right text-sm">
-                  <span className="font-medium text-stone-700">₪{data.total.toLocaleString()}</span>
+                  <span className="font-medium text-stone-700">${data.total.toLocaleString()}</span>
                   <span className="text-stone-400"> ({data.count})</span>
                 </div>
               </div>
@@ -168,28 +168,28 @@ export default function Analysis({ guests, budget, suppliers, wedding }) {
           <div className="space-y-4">
             <div className="flex items-center justify-between py-3 border-b border-stone-100">
               <span className="text-stone-600">Total Budget</span>
-              <span className="font-semibold text-stone-800">₪{wedding.totalBudget.toLocaleString()}</span>
+              <span className="font-semibold text-stone-800">${wedding.totalBudget.toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between py-3 border-b border-stone-100">
               <span className="text-stone-600">Total Quoted</span>
-              <span className="font-semibold text-stone-800">₪{totalQuoted.toLocaleString()}</span>
+              <span className="font-semibold text-stone-800">${totalQuoted.toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between py-3 border-b border-stone-100">
               <span className="text-stone-600">Total Spent</span>
-              <span className="font-semibold text-sage-600">₪{totalSpent.toLocaleString()}</span>
+              <span className="font-semibold text-sage-600">${totalSpent.toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between py-3 border-b border-stone-100">
               <span className="text-stone-600">Total Gifts Received</span>
-              <span className="font-semibold text-green-600">+₪{totalGifts.toLocaleString()}</span>
+              <span className="font-semibold text-green-600">+${totalGifts.toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between py-3 border-b border-stone-100">
               <span className="text-stone-600">Cost Per Guest</span>
-              <span className="font-semibold text-stone-800">₪{Math.round(costPerGuest).toLocaleString()}</span>
+              <span className="font-semibold text-stone-800">${Math.round(costPerGuest).toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between py-4 bg-stone-50 rounded-lg px-4 -mx-4">
               <span className="font-medium text-stone-700">Net Cost (Spent - Gifts)</span>
               <span className={`font-bold text-xl ${netCost > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                {netCost > 0 ? '' : '+'}₪{Math.abs(netCost).toLocaleString()}
+                {netCost > 0 ? '' : '+'}${Math.abs(netCost).toLocaleString()}
               </span>
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function Analysis({ guests, budget, suppliers, wedding }) {
                     </td>
                     <td className="py-3 px-4 text-right">
                       {guest.giftAmount > 0 ? (
-                        <span className="font-semibold text-sage-600">₪{guest.giftAmount.toLocaleString()}</span>
+                        <span className="font-semibold text-sage-600">${guest.giftAmount.toLocaleString()}</span>
                       ) : (
                         <span className="text-stone-400">-</span>
                       )}

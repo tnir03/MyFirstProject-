@@ -58,14 +58,14 @@ export default function Budget({ budget, suppliers, wedding }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard 
           label="Total Budget"
-          value={`₪${totalBudget.toLocaleString()}`}
+          value={`$${totalBudget.toLocaleString()}`}
           icon={DollarSign}
           color="text-stone-600"
           bgColor="bg-stone-100"
         />
         <StatCard 
           label="Total Quoted"
-          value={`₪${totalQuoted.toLocaleString()}`}
+          value={`$${totalQuoted.toLocaleString()}`}
           subValue={`${Math.round((totalQuoted/totalBudget)*100)}% of budget`}
           icon={PieChart}
           color="text-blush-600"
@@ -73,7 +73,7 @@ export default function Budget({ budget, suppliers, wedding }) {
         />
         <StatCard 
           label="Amount Paid"
-          value={`₪${totalPaid.toLocaleString()}`}
+          value={`$${totalPaid.toLocaleString()}`}
           subValue={`${Math.round((totalPaid/totalQuoted)*100)}% of quoted`}
           icon={TrendingUp}
           color="text-sage-600"
@@ -81,7 +81,7 @@ export default function Budget({ budget, suppliers, wedding }) {
         />
         <StatCard 
           label="Still to Pay"
-          value={`₪${totalRemaining.toLocaleString()}`}
+          value={`$${totalRemaining.toLocaleString()}`}
           icon={TrendingDown}
           color="text-champagne-700"
           bgColor="bg-champagne-50"
@@ -97,7 +97,7 @@ export default function Budget({ budget, suppliers, wedding }) {
           <div>
             <div className="flex items-center justify-between text-sm mb-2">
               <span className="text-stone-600">Budget Usage</span>
-              <span className="text-stone-400">₪{totalQuoted.toLocaleString()} of ₪{totalBudget.toLocaleString()}</span>
+              <span className="text-stone-400">${totalQuoted.toLocaleString()} of ${totalBudget.toLocaleString()}</span>
             </div>
             <div className="h-6 bg-stone-100 rounded-full overflow-hidden relative">
               <div 
@@ -118,7 +118,7 @@ export default function Budget({ budget, suppliers, wedding }) {
           <div>
             <div className="flex items-center justify-between text-sm mb-2">
               <span className="text-stone-600">Payment Progress</span>
-              <span className="text-stone-400">₪{totalPaid.toLocaleString()} paid of ₪{totalQuoted.toLocaleString()}</span>
+              <span className="text-stone-400">${totalPaid.toLocaleString()} paid of ${totalQuoted.toLocaleString()}</span>
             </div>
             <div className="h-6 bg-stone-100 rounded-full overflow-hidden">
               <div 
@@ -159,13 +159,13 @@ export default function Budget({ budget, suppliers, wedding }) {
                     </div>
                   </td>
                   <td className="py-4 px-4 text-right text-stone-600">
-                    ₪{cat.allocated.toLocaleString()}
+                    ${cat.allocated.toLocaleString()}
                   </td>
                   <td className="py-4 px-4 text-right text-stone-600">
-                    ₪{cat.quoted.toLocaleString()}
+                    ${cat.quoted.toLocaleString()}
                   </td>
                   <td className="py-4 px-4 text-right text-sage-600 font-medium">
-                    ₪{cat.paid.toLocaleString()}
+                    ${cat.paid.toLocaleString()}
                   </td>
                   <td className={`py-4 px-4 text-right font-medium ${
                     cat.variance >= 0 ? 'text-green-600' : 'text-red-600'
@@ -189,13 +189,13 @@ export default function Budget({ budget, suppliers, wedding }) {
             <tfoot>
               <tr className="border-t-2 border-stone-200 bg-stone-50 font-semibold">
                 <td className="py-4 px-4 text-stone-800">Total</td>
-                <td className="py-4 px-4 text-right text-stone-800">₪{totalBudget.toLocaleString()}</td>
-                <td className="py-4 px-4 text-right text-stone-800">₪{totalQuoted.toLocaleString()}</td>
-                <td className="py-4 px-4 text-right text-sage-700">₪{totalPaid.toLocaleString()}</td>
+                <td className="py-4 px-4 text-right text-stone-800">${totalBudget.toLocaleString()}</td>
+                <td className="py-4 px-4 text-right text-stone-800">${totalQuoted.toLocaleString()}</td>
+                <td className="py-4 px-4 text-right text-sage-700">${totalPaid.toLocaleString()}</td>
                 <td className={`py-4 px-4 text-right ${
                   totalBudget - totalQuoted >= 0 ? 'text-green-600' : 'text-red-600'
                 }`}>
-                  {totalBudget - totalQuoted >= 0 ? '+' : ''}₪{(totalBudget - totalQuoted).toLocaleString()}
+                  {totalBudget - totalQuoted >= 0 ? '+' : ''}${(totalBudget - totalQuoted).toLocaleString()}
                 </td>
                 <td></td>
               </tr>
@@ -217,7 +217,7 @@ export default function Budget({ budget, suppliers, wedding }) {
                 <div key={cat.name}>
                   <div className="flex items-center justify-between text-sm mb-1">
                     <span className="text-stone-600">{cat.name}</span>
-                    <span className="text-stone-500">₪{cat.quoted.toLocaleString()}</span>
+                    <span className="text-stone-500">${cat.quoted.toLocaleString()}</span>
                   </div>
                   <div className="h-4 bg-stone-100 rounded-full overflow-hidden">
                     <div 

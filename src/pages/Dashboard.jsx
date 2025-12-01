@@ -105,8 +105,8 @@ export default function Dashboard({ wedding, tasks, guests, suppliers, budget })
         <StatCard 
           icon={DollarSign}
           label={t('budgetSpent')}
-          value={`₪${totalSpent.toLocaleString()}`}
-          subValue={`${t('of')} ₪${totalBudget.toLocaleString()}`}
+          value={`$${totalSpent.toLocaleString()}`}
+          subValue={`${t('of')} $${totalBudget.toLocaleString()}`}
           color="text-champagne-700"
           bgColor="bg-champagne-50"
         />
@@ -220,15 +220,15 @@ export default function Dashboard({ wedding, tasks, guests, suppliers, budget })
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div className="text-center p-4 bg-stone-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">{t('totalBudget')}</p>
-            <p className="text-2xl font-display font-bold text-stone-800">₪{totalBudget.toLocaleString()}</p>
+            <p className="text-2xl font-display font-bold text-stone-800">${totalBudget.toLocaleString()}</p>
           </div>
           <div className="text-center p-4 bg-sage-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">{t('amountPaid')}</p>
-            <p className="text-2xl font-display font-bold text-sage-700">₪{totalSpent.toLocaleString()}</p>
+            <p className="text-2xl font-display font-bold text-sage-700">${totalSpent.toLocaleString()}</p>
           </div>
           <div className="text-center p-4 bg-blush-50 rounded-xl">
             <p className="text-sm text-stone-500 mb-1">{t('remaining')}</p>
-            <p className="text-2xl font-display font-bold text-blush-700">₪{(totalBudget - totalSpent).toLocaleString()}</p>
+            <p className="text-2xl font-display font-bold text-blush-700">${(totalBudget - totalSpent).toLocaleString()}</p>
           </div>
         </div>
 
