@@ -60,7 +60,7 @@ export default function Sidebar({ wedding, onUpdateWedding }) {
           </div>
           <div>
             <h1 className="font-display text-lg font-semibold text-stone-800">
-              {wedding.coupleName}
+              Best Wedding Planner
             </h1>
             <p className="text-xs text-stone-500">{t('weddingPlanner')}</p>
           </div>
