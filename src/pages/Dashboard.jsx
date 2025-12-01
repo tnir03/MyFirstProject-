@@ -66,7 +66,7 @@ export default function Dashboard({ wedding, tasks, guests, suppliers, budget })
       <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
         <div className={isRTL ? 'text-right' : ''}>
           <h1 className="text-3xl font-display font-bold text-stone-800">
-            {t('welcomeBack')} 💒
+            {t('welcomeBack')} 👰🤵
           </h1>
           <p className="text-stone-500 mt-1">
             {t('overviewSubtitle')}
